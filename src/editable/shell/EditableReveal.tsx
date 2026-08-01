@@ -35,23 +35,23 @@ export function EditableReveal({
   once = true,
   style,
 }: Props) {
-  const ref = useRef<HTMLElement | null>(null)
   const [mounted, setMounted] = useState(false)
   const [visible, setVisible] = useState(false)
+  const nodeRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     setMounted(true)
-    const node = ref.current
+    const node = nodeRef.current
     if (!node || typeof IntersectionObserver === 'undefined') {
       setVisible(true)
       return
     }
-    const io = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setVisible(true)
-            if (once) io.disconnect()
+            if (once) observer.disconnect()
           } else if (!once) {
             setVisible(false)
           }
@@ -59,8 +59,8 @@ export function EditableReveal({
       },
       { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
     )
-    io.observe(node)
-    return () => io.disconnect()
+    observer.observe(node)
+    return () => observer.disconnect()
   }, [once])
 
   const delay = typeof delayMs === 'number' ? delayMs : Math.min(index, 8) * 80
@@ -69,7 +69,7 @@ export function EditableReveal({
   return createElement(
     as,
     {
-      ref,
+      ref: nodeRef,
       className: `${revealClass} ${className}`.trim(),
       style: { transitionDelay: `${delay}ms`, ...(style || {}) },
     },

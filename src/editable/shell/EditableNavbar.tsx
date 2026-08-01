@@ -21,6 +21,7 @@ import { useEditableLocalAuthSession } from '@/editable/components/EditableLocal
 
 const STATIC_LINKS = [
   { label: 'About', href: '/about' },
+  { label: 'Search', href: '/search' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -54,11 +55,15 @@ export function EditableNavbar() {
           }`}
         >
           <Link href="/" className="flex shrink-0 items-baseline gap-2">
+            <img src="/favicon.png" alt="Logo" className="h-6 w-6" />
             <span className="editable-display text-[22px] font-medium tracking-[-0.01em] text-[var(--slot4-page-text)]">
               {SITE_CONFIG.name}
+              
             </span>
+            
             <span className="editable-mono hidden text-[10px] uppercase tracking-[0.22em] text-[var(--slot4-muted-text)] sm:inline">
               — index
+              
             </span>
           </Link>
 
@@ -147,7 +152,8 @@ export function EditableNavbar() {
           aria-modal="true"
         >
           <div className="flex items-center justify-between border-b border-[var(--editable-border)] px-6 py-5">
-            <Link href="/" onClick={() => setOpen(false)} className="editable-display text-[20px] font-medium tracking-[-0.01em] text-[var(--slot4-page-text)]">
+            <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2 editable-display text-[20px] font-medium tracking-[-0.01em] text-[var(--slot4-page-text)]">
+              <img src="/favicon.png" alt="Logo" className="h-6 w-6" />
               {SITE_CONFIG.name}
             </Link>
             <button

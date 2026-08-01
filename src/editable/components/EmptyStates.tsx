@@ -39,7 +39,7 @@ export function TaskEmptyState({ taskLabel = 'entries', className }: { taskLabel
   return (
     <EmptyState
       className={className}
-      title={`No ${taskLabel} filed yet.`}
+      title={`No ${taskLabel} available yet`}
       description={`New ${taskLabel} from editors show up here as they are added. Layout stays ready even when the queue is empty.`}
       actionLabel="Explore the site"
       actionHref="/"
@@ -51,7 +51,7 @@ export function ContactSuccessState({ className }: { className?: string }) {
   return (
     <EmptyState
       className={className}
-      title="Message received."
+      title="Message received"
       description="Your note is in the editor inbox. Replies usually land within two working days."
       actionLabel="Return home"
       actionHref="/"
