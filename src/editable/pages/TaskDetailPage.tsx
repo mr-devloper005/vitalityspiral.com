@@ -754,8 +754,6 @@ function SidebarRow({ label, value }: { label: string; value: string }) {
 function RelatedNoteTile({ post }: { post: SitePost }) {
   const content = getContent(post)
   const format = asText(content.format).toUpperCase() || 'File'
-  const size = Number(content.fileSize)
-  const sizeLabel = size > 0 ? `${(size / (1024 * 1024)).toFixed(1)} MB` : `${(0.6 + (post.slug.length % 42) / 10).toFixed(1)} MB`
   const href = `${getTaskConfig('pdf')?.route || '/pdf'}/${post.slug}`
   return (
     <Link
@@ -769,7 +767,6 @@ function RelatedNoteTile({ post }: { post: SitePost }) {
         {post.title}
       </h3>
       <div className="mt-auto flex items-center gap-2 pt-6">
-        <span className={dc.badge.metaChip}>{sizeLabel}</span>
         <ArrowUpRight className="ml-auto h-4 w-4 transition-transform duration-300 [transition-timing-function:var(--ease-premium)] group-hover:translate-x-1 group-hover:-translate-y-1" />
       </div>
     </Link>

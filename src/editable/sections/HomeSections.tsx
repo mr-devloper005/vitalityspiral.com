@@ -324,14 +324,6 @@ export function EditableFieldNotesRail({ timeSections, posts }: HomeSectionProps
   )
 }
 
-function fileSizeGuess(post: SitePost, seed: number) {
-  const content = post?.content && typeof post.content === 'object' ? (post.content as Record<string, unknown>) : {}
-  const real = Number(content.fileSize)
-  if (real > 0) return `${(real / (1024 * 1024)).toFixed(1)} MB`
-  const mb = 0.6 + ((seed * 37) % 42) / 10
-  return `${mb.toFixed(1)} MB`
-}
-
 function fileFormatGuess(post: SitePost) {
   const content = post?.content && typeof post.content === 'object' ? (post.content as Record<string, unknown>) : {}
   const real = typeof content.format === 'string' ? content.format.toUpperCase() : ''
@@ -356,7 +348,6 @@ function FieldNoteTile({ post, href, index }: { post: SitePost; href: string; in
         </div>
         <div className="mt-8 flex items-center gap-2">
           <span className={dc.badge.metaChip}>{fileFormatGuess(post)}</span>
-          <span className={dc.badge.metaChip}>{fileSizeGuess(post, index + 1)}</span>
           <ArrowUpRight className="ml-auto h-4 w-4 transition-transform duration-300 [transition-timing-function:var(--ease-premium)] group-hover:translate-x-1 group-hover:-translate-y-1" />
         </div>
       </div>

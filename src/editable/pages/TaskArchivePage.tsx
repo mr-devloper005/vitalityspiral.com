@@ -456,8 +456,7 @@ function FieldNoteTile({ post, href, index }: { post: SitePost; href: string; in
   const category = getCategory(post, 'Field Note')
   const content = getContent(post)
   const format = asText(content.format).toUpperCase() || 'File'
-  const size = Number(content.fileSize)
-  const sizeLabel = size > 0 ? `${(size / (1024 * 1024)).toFixed(1)} MB` : `${(0.6 + ((index * 37) % 42) / 10).toFixed(1)} MB`
+  void index
   return (
     <Link
       href={href}
@@ -475,7 +474,6 @@ function FieldNoteTile({ post, href, index }: { post: SitePost; href: string; in
       <p className="mt-3 line-clamp-3 flex-1 text-[14px] leading-[1.55] text-[var(--tk-muted)]">{getSummary(post)}</p>
       <div className="mt-6 flex items-center gap-2">
         <span className={dc.badge.metaChip}>{format}</span>
-        <span className={dc.badge.metaChip}>{sizeLabel}</span>
         <ArrowUpRight className="ml-auto h-4 w-4 transition-transform duration-300 [transition-timing-function:var(--ease-premium)] group-hover:translate-x-1 group-hover:-translate-y-1" />
       </div>
     </Link>
