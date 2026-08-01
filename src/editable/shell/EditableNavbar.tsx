@@ -139,14 +139,27 @@ export function EditableNavbar() {
         </nav>
       </div>
 
-      {/* Mobile full-screen panel */}
-      <div
-        className={`fixed inset-0 top-[68px] z-40 flex flex-col bg-[var(--slot4-page-bg)] transition-transform duration-500 [transition-timing-function:var(--ease-premium)] md:hidden ${
-          open ? 'translate-y-0' : '-translate-y-[110%]'
-        }`}
-        aria-hidden={!open}
-      >
-        <nav className="flex flex-col gap-1 px-6 pt-8 pb-6">
+      {/* Mobile full-screen panel — mounts only when open, hides on md+ as a belt-and-braces guard. */}
+      {open ? (
+        <div
+          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[var(--slot4-page-bg)] md:hidden"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="flex items-center justify-between border-b border-[var(--editable-border)] px-6 py-5">
+            <Link href="/" onClick={() => setOpen(false)} className="editable-display text-[20px] font-medium tracking-[-0.01em] text-[var(--slot4-page-text)]">
+              {SITE_CONFIG.name}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--editable-border)] text-[var(--slot4-page-text)]"
+              aria-label="Close menu"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <nav className="flex flex-col gap-1 px-6 pt-8 pb-10">
           {STATIC_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -185,8 +198,9 @@ export function EditableNavbar() {
               </Link>
             </>
           )}
-        </nav>
-      </div>
+          </nav>
+        </div>
+      ) : null}
     </header>
   )
 }
