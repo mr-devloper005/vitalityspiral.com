@@ -568,11 +568,7 @@ function BookmarkDetail({ post, related }: { post: SitePost; related: SitePost[]
 function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
   const fileUrl = getField(post, ['fileUrl', 'pdfUrl', 'documentUrl', 'url'])
   const content = getContent(post)
-  const size = Number(content.fileSize)
-  const sizeLabel = size > 0 ? `${(size / (1024 * 1024)).toFixed(1)} MB` : '—'
-  const pages = asText(content.pages) || asText(content.pageCount) || '—'
   const format = asText(content.format).toUpperCase() || 'File'
-  const updated = asText(content.updated) || asText(content.revised) || ''
   const filename = asText(content.filename) || `${post.slug}.${format.toLowerCase()}`
   const author = asText(content.uploadedBy) || asText(content.author) || SITE_CONFIG.name
   const category = categoryOf(post, 'Field Note')
@@ -614,14 +610,6 @@ function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
             </Link>
           </>
         ) : null}
-      </div>
-
-      {/* Quick facts strip — no date except Updated (allowed exception) */}
-      <div className="mt-12 grid grid-cols-2 gap-6 border-y border-[var(--tk-line)] py-8 md:grid-cols-4">
-        <QuickFact label="Pages" value={String(pages)} />
-        <QuickFact label="File size" value={sizeLabel} />
-        <QuickFact label="Format" value={format} />
-        <QuickFact label="Updated" value={updated || '—'} />
       </div>
 
       {/* Two-column body + sticky sidebar */}
@@ -695,11 +683,7 @@ function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
             </p>
             <div className="mt-5 grid divide-y divide-[var(--tk-line)]">
               <SidebarRow label="Category" value={category} />
-              <SidebarRow label="Pages" value={String(pages)} />
-              <SidebarRow label="File size" value={sizeLabel} />
               <SidebarRow label="Uploaded by" value={author} />
-              {/* Updated — the single date-like row allowed on this page */}
-              <SidebarRow label="Updated" value={updated || 'Not recorded'} />
             </div>
             {fileUrl ? (
               <Link
@@ -755,17 +739,6 @@ function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
         </section>
       ) : null}
     </section>
-  )
-}
-
-function QuickFact({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="editable-mono text-[10px] uppercase tracking-[0.22em] text-[var(--tk-muted)]">{label}</p>
-      <p className="editable-display mt-2 text-[22px] font-medium leading-none tracking-[-0.02em] text-[var(--tk-text)]">
-        {value}
-      </p>
-    </div>
   )
 }
 
