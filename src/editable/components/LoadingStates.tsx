@@ -16,7 +16,7 @@ export function PageLoadingState({ label = 'Loading', className }: LoadingStateP
       aria-live="polite"
       aria-busy="true"
     >
-      <p className="editable-mono text-[11px] uppercase tracking-[0.22em] text-current/50">— {label}</p>
+      <p className="editable-mono text-[11px] uppercase tracking-[0.22em] text-current/50"><span aria-hidden="true">— </span><span>{label}</span></p>
       <PulseBlock className="mt-8 h-16 w-4/5 max-w-3xl" />
       <PulseBlock className="mt-6 h-5 w-2/3 max-w-2xl" />
       <div className="mt-14 grid gap-8 md:grid-cols-[.6fr_.85fr_1.5fr]">
@@ -54,7 +54,7 @@ export function DetailLoadingState({ label = 'Loading entry', className }: Loadi
       aria-busy="true"
     >
       <div>
-        <p className="editable-mono text-[11px] uppercase tracking-[0.22em] text-current/50">— {label}</p>
+        <p className="editable-mono text-[11px] uppercase tracking-[0.22em] text-current/50"><span aria-hidden="true">— </span><span>{label}</span></p>
         <PulseBlock className="mt-8 h-16 w-4/5" />
         <PulseBlock className="mt-5 aspect-[21/9] w-full" />
         <PulseBlock className="mt-8 h-4 w-full" />
