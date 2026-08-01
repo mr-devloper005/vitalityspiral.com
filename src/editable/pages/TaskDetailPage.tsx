@@ -27,7 +27,6 @@ import { EditableArticleComments } from '@/editable/components/EditableArticleCo
 import { getTaskTheme, taskThemeStyle } from '@/editable/theme/task-themes'
 import { taskDisplayLabel, taskDisplaySingular } from '@/editable/content/task-labels'
 import { editableDesignContract as dc } from '@/editable/layouts/design-contract'
-import { EditableReveal } from '@/editable/shell/EditableReveal'
 import { Ads, getSlotSizes } from '@/lib/ads'
 
 export const revalidate = 3

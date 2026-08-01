@@ -53,7 +53,7 @@ export default function ContactPage() {
             <EditableReveal>
               <p className={dc.type.eyebrowMuted}>— What you might want</p>
               <div className="mt-8 grid gap-0">
-                {lanes.map((lane, i) => (
+                {lanes.map((lane) => (
                   <div key={lane.title} className="grid grid-cols-[40px_1fr] items-start gap-5 border-t border-[var(--editable-hairline)] py-6 last:border-b">
                     <lane.icon className="mt-1 h-5 w-5 text-[var(--slot4-page-text)]" />
                     <div>

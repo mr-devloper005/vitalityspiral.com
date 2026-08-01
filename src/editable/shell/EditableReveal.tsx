@@ -1,6 +1,6 @@
 'use client'
 
-import { createElement, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createElement, useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 
 /*
   Scroll-reveal wrapper — IntersectionObserver-driven fade + slide-up.
@@ -12,6 +12,11 @@ import { createElement, useEffect, useRef, useState, type CSSProperties, type Re
     the animation via the CSS layer).
   - `.editable-reveal-safe` fallback un-hides content after 4s no matter what
     happens with observation — a mount-race safety net.
+
+  Uses a callback ref (setState-backed) instead of `useRef`, so the ref lives
+  in state and the observer effect can key off it. That's also what keeps
+  react-hooks/refs happy about passing a ref through `createElement` when the
+  underlying element type is dynamic.
 */
 
 type RevealTag = 'div' | 'section' | 'article' | 'header' | 'footer' | 'span' | 'li' | 'ul' | 'p'
@@ -37,12 +42,19 @@ export function EditableReveal({
 }: Props) {
   const [mounted, setMounted] = useState(false)
   const [visible, setVisible] = useState(false)
-  const nodeRef = useRef<HTMLElement>(null)
+  const [node, setNode] = useState<HTMLElement | null>(null)
+
+  const attachRef = useCallback((element: HTMLElement | null) => {
+    setNode(element)
+  }, [])
 
   useEffect(() => {
     setMounted(true)
-    const node = nodeRef.current
-    if (!node || typeof IntersectionObserver === 'undefined') {
+  }, [])
+
+  useEffect(() => {
+    if (!node) return
+    if (typeof IntersectionObserver === 'undefined') {
       setVisible(true)
       return
     }
@@ -61,7 +73,7 @@ export function EditableReveal({
     )
     observer.observe(node)
     return () => observer.disconnect()
-  }, [once])
+  }, [node, once])
 
   const delay = typeof delayMs === 'number' ? delayMs : Math.min(index, 8) * 80
   const revealClass = mounted ? `editable-reveal editable-reveal-safe${visible ? ' is-visible' : ''}` : ''
@@ -69,7 +81,7 @@ export function EditableReveal({
   return createElement(
     as,
     {
-      ref: nodeRef,
+      ref: attachRef,
       className: `${revealClass} ${className}`.trim(),
       style: { transitionDelay: `${delay}ms`, ...(style || {}) },
     },
