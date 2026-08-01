@@ -4,25 +4,54 @@ import { buildPageMetadata } from '@/lib/seo'
 import { EditableSiteShell } from '@/editable/shell/EditableSiteShell'
 import { EditableLocalLoginForm } from '@/editable/components/EditableLocalAuthForms'
 import { pagesContent } from '@/editable/content/pages.content'
+import { SITE_CONFIG } from '@/lib/site-config'
+import { editableDesignContract as dc } from '@/editable/layouts/design-contract'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildPageMetadata({ path: '/login', title: 'Login', description: pagesContent.auth.login.metadataDescription })
+  return buildPageMetadata({ path: '/login', title: 'Sign in', description: pagesContent.auth.login.metadataDescription })
 }
 
 export default function LoginPage() {
   return (
     <EditableSiteShell>
-      <main className="bg-[var(--slot4-panel-bg)] text-[var(--slot4-page-text)]">
-        <section className="mx-auto grid min-h-[calc(100vh-12rem)] max-w-[var(--editable-container)] items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:px-8">
+      <main className="min-h-[calc(100vh-4rem)] bg-[var(--slot4-page-bg)] text-[var(--slot4-page-text)]">
+        <section className={`${dc.shell.section} grid min-h-[calc(100vh-8rem)] gap-14 pt-[110px] pb-[100px] sm:pt-[140px] lg:grid-cols-[.55fr_.45fr] lg:items-center`}>
+          {/* Brand / value panel — dark editorial column */}
+          <aside className="relative hidden overflow-hidden rounded-[20px] bg-[var(--slot4-dark-bg)] p-12 text-white editable-grain lg:block">
+            <p className="editable-mono text-[11px] uppercase tracking-[0.22em] text-white/60">— {SITE_CONFIG.name}</p>
+            <h2 className="editable-display mt-8 max-w-[14ch] text-[clamp(2.5rem,4vw,4rem)] font-medium leading-[1.02] tracking-[-0.02em]">
+              The archive is quiet. Come back to what you filed.
+            </h2>
+            <ul className="mt-12 grid gap-4 text-[14px] leading-[1.55] text-white/70">
+              <li>— Return to a submission in flight.</li>
+              <li>— Save places and notes you want to come back to.</li>
+              <li>— See what an editor said about your last submission.</li>
+            </ul>
+            <p className="editable-mono absolute bottom-8 left-12 text-[10px] uppercase tracking-[0.22em] text-white/40">
+              Index &nbsp;·&nbsp; Field notes &nbsp;·&nbsp; Places
+            </p>
+          </aside>
+
+          {/* Form column */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--slot4-accent)]">{pagesContent.auth.login.badge}</p>
-            <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-5xl">{pagesContent.auth.login.title}</h1>
-            <p className="mt-5 max-w-lg text-base leading-7 text-[var(--slot4-muted-text)]">{pagesContent.auth.login.description}</p>
-          </div>
-          <div className="rounded-2xl border border-[var(--editable-border)] bg-[var(--slot4-surface-bg)] p-7 shadow-[0_4px_24px_rgba(0,0,0,0.08)] sm:p-9">
-            <h2 className="text-2xl font-bold tracking-[-0.01em]">{pagesContent.auth.login.formTitle}</h2>
-            <EditableLocalLoginForm />
-            <p className="mt-6 text-sm text-[var(--slot4-muted-text)]">New here? <Link href="/signup" className="font-semibold text-[var(--slot4-accent)] underline-offset-4 hover:underline">{pagesContent.auth.login.createCta}</Link></p>
+            <p className={dc.type.eyebrowMuted}>— {pagesContent.auth.login.badge}</p>
+            <h1 className={`mt-6 ${dc.type.display}`}>{pagesContent.auth.login.title}</h1>
+            <p className={`mt-6 max-w-md ${dc.type.body}`}>{pagesContent.auth.login.description}</p>
+            <div className="mt-10 rounded-[20px] border border-[var(--editable-hairline)] bg-[var(--slot4-page-bg)] p-8 sm:p-10">
+              <p className={dc.type.eyebrowMuted}>— {pagesContent.auth.login.formTitle}</p>
+              <div className="mt-6">
+                <EditableLocalLoginForm />
+              </div>
+              <p className="mt-8 text-[14px] text-[var(--slot4-muted-text)]">
+                New here?{' '}
+                <Link
+                  href="/signup"
+                  className="font-medium text-[var(--slot4-page-text)] underline underline-offset-4 transition-colors duration-300 hover:text-[var(--slot4-muted-text)]"
+                >
+                  {pagesContent.auth.login.createCta}
+                </Link>
+              </p>
+            </div>
           </div>
         </section>
       </main>

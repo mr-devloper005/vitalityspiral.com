@@ -1,22 +1,17 @@
 /*
-  Editable global theme layer.
+  Editable global theme layer — Travial editorial system.
 
   Safe for UI editors / AI tools:
-  - Full site background
-  - Global text color
-  - Editable-only typography
-  - Selection color
-  - Scrollbar feel
-  - Article body typography accents
+  - Site typefaces (Inter Tight display + Inter body + JetBrains Mono chip)
+  - Fluid display type scale
+  - Premium easing curve
+  - Scroll-reveal keyframes + utility (`.editable-reveal`)
+  - Selection color, focus ring, custom scrollbar
 
   Do not add data fetching, scripts, or route logic here.
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
-/* Per-task display + body typefaces (consumed via task-themes.ts). */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 body {
   background-color: var(--slot4-page-bg) !important;
@@ -25,56 +20,23 @@ body {
 }
 
 .editable-site-root {
-  /* Yelp-style clean sans, used for both display and body. */
-  --editable-font-display: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --editable-font-display: 'Inter Tight', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --editable-font-body: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  /* Premium easing curve used across every hover + transition. */
-  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --editable-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Reference used bare `transition: all .3s` (implicit ease). This curve
+     preserves that smooth editorial feel without invented bounce. */
+  --ease-premium: cubic-bezier(0.2, 0.6, 0.2, 1);
   font-family: var(--editable-font-body);
+  font-feature-settings: 'ss01' on, 'cv11' on;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/*
-  Site-wide premium motion.
-
-  1. Unify the easing of every existing transition/hover to one refined curve.
-  2. Add a smooth "post open" entry animation that replays on each navigation
-     (driven by EditablePageMotion remounting the content per route).
-  Durations stay defined per-component via Tailwind utilities.
-*/
+/* Unify every transition to the premium curve. */
 .editable-site-root *,
 .editable-site-root *::before,
 .editable-site-root *::after {
   transition-timing-function: var(--ease-premium);
-}
-
-@keyframes editable-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* The content region rises + fades on open; `backwards` clears the transform
-   afterwards so sticky sidebars keep working. */
-.editable-enter > * {
-  animation: editable-enter 0.6s var(--ease-premium) backwards;
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .editable-enter > * {
-    animation: none;
-  }
-  .editable-site-root *,
-  .editable-site-root *::before,
-  .editable-site-root *::after {
-    transition-duration: 0.001ms !important;
-    animation-duration: 0.001ms !important;
-  }
 }
 
 .editable-site-root h1,
@@ -96,28 +58,142 @@ body {
   font-family: var(--editable-font-body);
 }
 
+.editable-mono,
+.font-mono {
+  font-family: var(--editable-font-mono);
+}
+
+/* Route-level entry animation (kept from EditablePageMotion). */
+@keyframes editable-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.editable-enter > * {
+  animation: editable-enter 0.6s var(--ease-premium) backwards;
+  will-change: transform, opacity;
+}
+
+/* Scroll-reveal — matches the reference's translate3d(0, 30px, 0) load. */
+@keyframes editable-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.editable-reveal {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: opacity 0.7s var(--ease-premium), transform 0.7s var(--ease-premium);
+  will-change: opacity, transform;
+}
+.editable-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* JS-off / mount-race safety net — un-hide after 4s no matter what. */
+.editable-reveal-safe {
+  animation: editable-reveal-up 0.001s linear 4s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editable-enter > *,
+  .editable-reveal,
+  .editable-reveal-safe {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .editable-site-root *,
+  .editable-site-root *::before,
+  .editable-site-root *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+/* Focus ring — visible against both light and dark surfaces. */
+.editable-site-root :focus-visible {
+  outline: 2px solid var(--slot4-page-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.editable-site-root [class*='bg-[var(--slot4-dark-bg)]'] :focus-visible,
+.editable-site-root [class*='bg-[var(--slot4-page-text)]'] :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Editorial selection colour — cream on ink. */
 ::selection {
-  background: color-mix(in oklab, var(--slot4-accent-fill) 28%, transparent);
+  background: var(--slot4-cream);
   color: var(--slot4-page-text);
 }
 
-::-webkit-scrollbar-track {
-  background: color-mix(in oklab, var(--slot4-page-bg) 88%, black);
+/* Hairline scrollbar — deliberately minimal, editorial. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
-
+::-webkit-scrollbar-track {
+  background: transparent;
+}
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--slot4-accent) 45%, transparent);
+  background: color-mix(in oklab, var(--slot4-page-text) 22%, transparent);
   border-radius: 999px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklab, var(--slot4-accent) 68%, transparent);
+  background: color-mix(in oklab, var(--slot4-page-text) 45%, transparent);
 }
 
-.article-content h2 {
-  color: var(--slot4-accent);
+/* Article body accents inherit the current task's ink. */
+.article-content h2,
+.article-content h3 {
+  font-family: var(--editable-font-display);
+  color: var(--slot4-page-text);
+  letter-spacing: -0.02em;
 }
-
 .article-content a {
-  color: var(--slot4-accent-fill);
+  color: var(--slot4-page-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.article-content p {
+  color: var(--slot4-muted-text);
+  line-height: 1.7;
+}
+.article-content blockquote {
+  font-family: var(--editable-font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--slot4-page-text);
+  border-left: 2px solid var(--slot4-page-text);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+}
+
+/* Subtle grain texture on dark surfaces to match the reference's editorial feel. */
+.editable-grain {
+  position: relative;
+  isolation: isolate;
+}
+.editable-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+  z-index: 1;
 }

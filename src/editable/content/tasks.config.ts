@@ -11,11 +11,11 @@ export const slot4TaskSupport = {
 } satisfies Record<TaskKey, boolean>;
 
 export const slot4TaskNotes = {
-  article: "Article pages and article detail backlinks",
-  classified: "Classified ads pages and detail backlinks",
-  sbm: "Social bookmarking pages and detail backlinks",
-  profile: "Profile/user pages",
-  pdf: "PDF/document pages and detail backlinks",
-  listing: "Business listing pages and detail backlinks",
-  image: "Image/gallery pages and detail backlinks",
+  article: "Journal pages and article detail backlinks",
+  classified: "Notices pages and detail backlinks",
+  sbm: "Shelves pages and detail backlinks",
+  profile: "Contributors pages",
+  pdf: "Field Notes library pages and detail backlinks",
+  listing: "Places directory pages and detail backlinks",
+  image: "Gallery pages and detail backlinks",
 } satisfies Record<TaskKey, string>;

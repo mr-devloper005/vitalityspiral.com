@@ -2,11 +2,13 @@
 
 import { FormEvent, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, FileText, ImageIcon, Lock, PlusCircle, Send, Sparkles } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Lock, Send } from 'lucide-react'
 import { SITE_CONFIG, type TaskKey } from '@/lib/site-config'
 import { EditableSiteShell } from '@/editable/shell/EditableSiteShell'
 import { useEditableLocalAuthSession } from '@/editable/components/EditableLocalAuthForms'
 import { pagesContent } from '@/editable/content/pages.content'
+import { taskDisplayLabel, taskDisplaySingular } from '@/editable/content/task-labels'
+import { editableDesignContract as dc } from '@/editable/layouts/design-contract'
 
 type DraftPost = {
   id: string
@@ -22,17 +24,8 @@ type DraftPost = {
 
 const STORE_KEY = 'slot4:created-posts'
 
-const taskIcon: Record<string, typeof FileText> = {
-  article: FileText,
-  listing: Sparkles,
-  classified: PlusCircle,
-  image: ImageIcon,
-  profile: Sparkles,
-  pdf: FileText,
-  sbm: ArrowRight,
-}
-
-const fieldClass = 'rounded-2xl border border-[var(--editable-border)] bg-white px-4 py-3 text-sm font-bold text-[var(--editable-page-text,#2f1d16)] outline-none transition placeholder:text-current/35 focus:border-current'
+const fieldClass =
+  'w-full rounded-[10px] border border-[var(--editable-hairline)] bg-[var(--slot4-page-bg)] px-4 py-3.5 text-[15px] text-[var(--slot4-page-text)] outline-none transition-colors duration-300 placeholder:text-[var(--slot4-soft-muted-text)] focus:border-[var(--slot4-page-text)]'
 
 const saveDraft = (draft: DraftPost) => {
   try {
@@ -84,18 +77,22 @@ export default function CreatePage() {
   if (!session) {
     return (
       <EditableSiteShell>
-        <main className="min-h-screen bg-[var(--editable-page-bg,#fff7ee)] px-4 py-16 text-[var(--editable-page-text,#2f1d16)] sm:px-6 lg:px-8">
-          <section className="mx-auto grid max-w-5xl gap-8 rounded-[2.8rem] border border-[var(--editable-border)] bg-white/75 p-7 shadow-[0_30px_90px_rgba(15,23,42,0.08)] md:grid-cols-[0.9fr_1.1fr] md:p-10">
-            <div className="flex h-full min-h-72 items-center justify-center rounded-[2rem] bg-[var(--editable-page-text,#2f1d16)] text-[var(--editable-page-bg,#fff7ee)]">
-              <Lock className="h-20 w-20 opacity-80" />
+        <main className="min-h-screen bg-[var(--slot4-page-bg)] text-[var(--slot4-page-text)]">
+          <section className={`${dc.shell.section} grid min-h-[80vh] gap-14 pt-[110px] pb-[100px] sm:pt-[140px] lg:grid-cols-[.55fr_.45fr] lg:items-center`}>
+            <div className="hidden items-center justify-center rounded-[20px] bg-[var(--slot4-dark-bg)] p-16 text-white editable-grain lg:flex">
+              <Lock className="h-20 w-20" />
             </div>
-            <div className="self-center">
-              <p className="text-xs font-black uppercase tracking-[0.28em] opacity-55">{pagesContent.create.locked.badge}</p>
-              <h1 className="mt-5 text-5xl font-black leading-[0.92] tracking-[-0.08em] sm:text-7xl">{pagesContent.create.locked.title}</h1>
-              <p className="mt-6 max-w-xl text-base font-semibold leading-8 opacity-70">{pagesContent.create.locked.description}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-[var(--editable-page-text,#2f1d16)] px-6 py-3 text-sm font-black text-[var(--editable-page-bg,#fff7ee)]">Login <ArrowRight className="h-4 w-4" /></Link>
-                <Link href="/signup" className="inline-flex items-center gap-2 rounded-full border border-[var(--editable-border)] bg-white px-6 py-3 text-sm font-black">Sign up</Link>
+            <div>
+              <p className={dc.type.eyebrowMuted}>— {pagesContent.create.locked.badge}</p>
+              <h1 className={`mt-6 ${dc.type.display}`}>{pagesContent.create.locked.title}</h1>
+              <p className={`mt-6 max-w-lg ${dc.type.body}`}>{pagesContent.create.locked.description}</p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link href="/login" className={dc.button.primary}>
+                  Sign in <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link href="/signup" className={dc.button.secondary}>
+                  Create an account
+                </Link>
               </div>
             </div>
           </section>
@@ -106,56 +103,101 @@ export default function CreatePage() {
 
   return (
     <EditableSiteShell>
-      <main className="min-h-screen bg-[var(--editable-page-bg,#fff7ee)] text-[var(--editable-page-text,#2f1d16)]">
-        <section className="mx-auto max-w-[var(--editable-container)] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid gap-8 rounded-[2.8rem] border border-[var(--editable-border)] bg-white/75 p-6 shadow-[0_30px_90px_rgba(15,23,42,0.08)] backdrop-blur lg:grid-cols-[0.85fr_1.15fr] lg:p-10">
-            <aside>
-              <p className="text-xs font-black uppercase tracking-[0.28em] opacity-55">{pagesContent.create.hero.badge}</p>
-              <h1 className="mt-5 text-5xl font-black leading-[0.92] tracking-[-0.08em] sm:text-7xl">{pagesContent.create.hero.title}</h1>
-              <p className="mt-6 max-w-xl text-base font-semibold leading-8 opacity-70">{pagesContent.create.hero.description}</p>
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+      <main className="min-h-screen bg-[var(--slot4-page-bg)] text-[var(--slot4-page-text)]">
+        {/* Editorial header */}
+        <section className={`${dc.shell.section} pt-[110px] pb-[60px] sm:pt-[140px]`}>
+          <p className={dc.type.eyebrowMuted}>— {pagesContent.create.hero.badge}</p>
+          <h1 className={`mt-8 max-w-[18ch] ${dc.type.heroTitle}`}>{pagesContent.create.hero.title}</h1>
+          <p className={`mt-8 max-w-2xl ${dc.type.body}`}>{pagesContent.create.hero.description}</p>
+        </section>
+
+        <section className={`${dc.shell.section} pb-[140px]`}>
+          <div className="grid gap-14 lg:grid-cols-[.35fr_1fr] lg:items-start">
+            {/* Left: task selector + preview rail */}
+            <aside className="lg:sticky lg:top-24 lg:self-start">
+              <p className={dc.type.eyebrowMuted}>— Choose a type</p>
+              <div className="mt-6 grid gap-0">
                 {enabledTasks.map((item) => {
-                  const Icon = taskIcon[item.key] || FileText
                   const active = item.key === task
                   return (
-                    <button key={item.key} type="button" onClick={() => setTask(item.key)} className={`rounded-2xl border p-4 text-left transition ${active ? 'border-current bg-[var(--editable-page-text,#2f1d16)] text-[var(--editable-page-bg,#fff7ee)]' : 'border-[var(--editable-border)] bg-white hover:-translate-y-0.5'}`}>
-                      <Icon className="h-5 w-5" />
-                      <span className="mt-3 block text-sm font-black">{item.label}</span>
-                      <span className="mt-1 block text-xs font-semibold opacity-65">{item.description}</span>
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => setTask(item.key)}
+                      className={`group grid grid-cols-[60px_1fr] items-start gap-4 border-t border-[var(--editable-hairline)] py-6 text-left transition-colors duration-300 last:border-b ${
+                        active ? 'text-[var(--slot4-page-text)]' : 'text-[var(--slot4-muted-text)] hover:text-[var(--slot4-page-text)]'
+                      }`}
+                    >
+                      <span className="editable-display text-[32px] font-medium leading-none tracking-[-0.03em]">
+                        {active ? '→' : String(enabledTasks.findIndex((t) => t.key === item.key) + 1).padStart(2, '0')}
+                      </span>
+                      <span>
+                        <span className="editable-display block text-[18px] font-medium leading-[1.2] tracking-[-0.015em]">
+                          {taskDisplayLabel(item.key)}
+                        </span>
+                        <span className="mt-2 block text-[13px] leading-[1.55] text-[var(--slot4-muted-text)]">
+                          {item.description}
+                        </span>
+                      </span>
                     </button>
                   )
                 })}
               </div>
+
+              <div className="mt-10 rounded-[20px] border border-[var(--editable-hairline)] p-6">
+                <p className={dc.type.eyebrowMuted}>— Signed in as</p>
+                <p className="editable-display mt-3 text-[18px] font-medium tracking-[-0.015em] text-[var(--slot4-page-text)]">
+                  {session.name}
+                </p>
+              </div>
             </aside>
 
-            <form onSubmit={submit} className="rounded-[2.2rem] border border-[var(--editable-border)] bg-[var(--editable-page-bg,#fff7ee)] p-5 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* Right: form */}
+            <form onSubmit={submit} className="min-w-0">
+              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--editable-hairline)] pb-6">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.22em] opacity-50">Create {activeTask?.label || 'post'}</p>
-                  <h2 className="mt-1 text-3xl font-black tracking-[-0.06em]">{pagesContent.create.formTitle}</h2>
+                  <p className={dc.type.eyebrowMuted}>— {pagesContent.create.formTitle}</p>
+                  <h2 className={`mt-4 ${dc.type.sectionTitle}`}>
+                    Filing a {taskDisplaySingular(activeTask?.key || 'article').toLowerCase()}.
+                  </h2>
                 </div>
-                <span className="rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.16em]">{session.name}</span>
               </div>
 
-              <div className="mt-6 grid gap-4">
-                <input className={fieldClass} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Post title" required />
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <input className={fieldClass} value={category} onChange={(event) => setCategory(event.target.value)} placeholder="Category" />
-                  <input className={fieldClass} value={url} onChange={(event) => setUrl(event.target.value)} placeholder="Website or source URL" />
+              <div className="mt-10 grid gap-8">
+                <Field label="Title" required>
+                  <input className={fieldClass} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={`What is this ${taskDisplaySingular(activeTask?.key || 'article').toLowerCase()} called?`} required />
+                </Field>
+                <div className="grid gap-8 sm:grid-cols-2">
+                  <Field label="Category" hint="Optional — the archive category this fits under.">
+                    <input className={fieldClass} value={category} onChange={(e) => setCategory(e.target.value)} placeholder="e.g. bakery, printing, primer" />
+                  </Field>
+                  <Field label="Reference URL" hint="Source, homepage, or file link.">
+                    <input className={fieldClass} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" />
+                  </Field>
                 </div>
-                <input className={fieldClass} value={image} onChange={(event) => setImage(event.target.value)} placeholder="Featured image URL" />
-                <textarea className={`${fieldClass} min-h-24`} value={summary} onChange={(event) => setSummary(event.target.value)} placeholder="Short summary" required />
-                <textarea className={`${fieldClass} min-h-48`} value={body} onChange={(event) => setBody(event.target.value)} placeholder="Main content, details, notes, or description" required />
+                <Field label="Featured image" hint="A public URL an editor can review.">
+                  <input className={fieldClass} value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://…" />
+                </Field>
+                <Field label="Summary" required hint="One or two sentences an editor and reader can both scan.">
+                  <textarea className={`${fieldClass} min-h-28 resize-y`} value={summary} onChange={(e) => setSummary(e.target.value)} placeholder="Say what this is, in plain language." required />
+                </Field>
+                <Field label="Body" required hint="Everything an editor needs to file the record. Markdown links work.">
+                  <textarea className={`${fieldClass} min-h-64 resize-y`} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Full details, context, any editor notes." required />
+                </Field>
               </div>
 
               {created ? (
-                <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
-                  <p className="flex items-center gap-2 text-sm font-black"><CheckCircle2 className="h-5 w-5" /> {pagesContent.create.successTitle}</p>
-                  <p className="mt-1 text-sm font-semibold opacity-80">{created.title}</p>
+                <div className="mt-8 rounded-[10px] border border-[var(--editable-hairline)] bg-[var(--slot4-cream)] p-6">
+                  <p className="flex items-center gap-3 text-[14px] font-medium text-[var(--slot4-page-text)]">
+                    <CheckCircle2 className="h-5 w-5" /> {pagesContent.create.successTitle}
+                  </p>
+                  <p className="mt-2 text-[14px] leading-[1.55] text-[var(--slot4-muted-text)]">
+                    &ldquo;{created.title}&rdquo; is in the queue. An editor will follow up.
+                  </p>
                 </div>
               ) : null}
 
-              <button type="submit" className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--editable-page-text,#2f1d16)] px-6 text-sm font-black uppercase tracking-[0.18em] text-[var(--editable-page-bg,#fff7ee)] transition hover:-translate-y-0.5">
+              <button type="submit" className={`${dc.button.primary} mt-10`}>
                 <Send className="h-4 w-4" /> {pagesContent.create.submitLabel}
               </button>
             </form>
@@ -163,5 +205,20 @@ export default function CreatePage() {
         </section>
       </main>
     </EditableSiteShell>
+  )
+}
+
+function Field({ label, hint, required, children }: { label: string; hint?: string; required?: boolean; children: React.ReactNode }) {
+  return (
+    <label className="grid gap-3">
+      <span className="flex items-baseline gap-2">
+        <span className="editable-mono text-[10px] uppercase tracking-[0.22em] text-[var(--slot4-muted-text)]">
+          {label}
+          {required ? ' *' : ''}
+        </span>
+        {hint ? <span className="text-[12px] text-[var(--slot4-soft-muted-text)]">— {hint}</span> : null}
+      </span>
+      {children}
+    </label>
   )
 }
