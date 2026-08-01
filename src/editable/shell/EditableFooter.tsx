@@ -1,5 +1,6 @@
 'use client'
 
+import { Children } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { SITE_CONFIG } from '@/lib/site-config'
@@ -132,10 +133,16 @@ export function EditableFooter() {
 }
 
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+  // Children.toArray flattens nested arrays (e.g. one map() result plus a sibling link),
+  // so every FooterLink gets its own <li> instead of collapsing into a single row.
   return (
     <div>
       <h3 className="editable-mono text-[11px] font-medium uppercase tracking-[0.22em] text-white/50">{title}</h3>
-      <ul className="mt-6 grid gap-3">{Array.isArray(children) ? children.map((c, i) => <li key={i}>{c}</li>) : <li>{children}</li>}</ul>
+      <ul className="mt-6 grid gap-3">
+        {Children.toArray(children).map((child, i) => (
+          <li key={i}>{child}</li>
+        ))}
+      </ul>
     </div>
   )
 }
